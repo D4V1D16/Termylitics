@@ -10,6 +10,7 @@ dependencies = [
     "pydantic>=2.0,<3",
     "rich>=13.0",
     "textual>=0.80",
+    "yfinance>=1.9.0",
 ]
 
 [dependency-groups]
