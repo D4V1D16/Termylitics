@@ -33,7 +33,7 @@ class Quote(_StrictModel):
     day_high: float | None = None
     day_low: float | None = None
     prev_close: float | None = None
-    native_currency: Currency = Currency.USD
+    native_currency: str = "USD"
     source: str
     fetched_at: datetime
 
@@ -53,6 +53,23 @@ class ScreenerMetrics(_StrictModel):
     week_52_low: float | None = None
     source: str
     fetched_at: datetime
+
+
+class FetchResult[T](_StrictModel):
+    """Per-ticker outcome so one failure never aborts a batch."""
+
+    symbol: str
+    status: TickerStatus
+    data: T | None = None
+    error: str | None = None
+
+    @classmethod
+    def success(cls, symbol: str, data: T) -> FetchResult[T]:
+        return cls(symbol=symbol, status=TickerStatus.OK, data=data)
+
+    @classmethod
+    def failure(cls, symbol: str, message: str) -> FetchResult[T]:
+        return cls(symbol=symbol, status=TickerStatus.ERROR, error=message)
 
 
 class FxRate(_StrictModel):
