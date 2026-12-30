@@ -1,19 +1,36 @@
-# Python
+# Phases and Internal Changes 
+PHASE_1.md
+
+# Python & uv
 __pycache__/
 *.py[cod]
+*$py.class
+.venv/
 *.egg-info/
+dist/
+build/
+
+# DuckDB, local cache, and logs (keep folder structure via .gitkeep)
+data/*.duckdb
+data/*.duckdb.wal
+data/*.parquet
+data/logs/*
+!data/logs/.gitkeep
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Linters, type checkers & tests
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
+.coverage
+htmlcov/
 
-# Environments
-.venv/
-venv/
-
-# Local data / runtime artifacts
-data/*.duckdb
-data/*.duckdb.wal
-data/logs/*
-!data/logs/.gitkeep
-.env
-.env.*
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
